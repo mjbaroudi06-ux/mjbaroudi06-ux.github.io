@@ -8,8 +8,9 @@ html{background:#000;scroll-behavior:smooth}
 body{font:400 16px/1.5 Archivo,system-ui,sans-serif;color:#fff;background:#000}
 a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .hero{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 50%;filter:saturate(.95) contrast(1.03) brightness(.96)}
-.hero video,.hero button{opacity:0;transition:opacity .7s ease}.hero.on video,.hero.on button{opacity:1}
+.hero video,.hero .anim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 50%;filter:saturate(.95) contrast(1.03) brightness(.96)}
+.hero video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+.hero video,.hero button{opacity:0;transition:opacity .7s ease}.hero .anim{opacity:0;transition:opacity .7s ease}.hero.moving .anim{opacity:1}.hero.moving video{opacity:0!important}.hero.on video,.hero.on button{opacity:1}
 .hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.42),transparent 24%,transparent 52%,rgba(0,0,0,.6) 82%,#000)}
 nav{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:flex-end;gap:30px;padding:30px 40px}
 nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:6px}
@@ -26,7 +27,7 @@ footer{display:flex;justify-content:flex-end;gap:30px;padding:56px 40px}
 @media(min-width:1200px){.wall{grid-auto-rows:20vw}}
 @media(max-width:760px){
  nav{justify-content:flex-start;flex-wrap:wrap;gap:4px 18px;padding:18px 20px}nav a{padding:6px 0}
- h1{left:20px;bottom:44px;font-size:12vw}.hero video{object-position:64% 50%}button{right:20px;bottom:auto;top:calc(100% - 180px - 12vw)}
+ h1{left:20px;bottom:44px;font-size:12vw}.hero video{object-position:64% 50%}.hero .anim{object-position:50% 50%}button{right:20px;bottom:auto;top:calc(100% - 180px - 12vw)}
  .wall{grid-template-columns:1fr 1fr;grid-auto-rows:50vw}.t img{filter:saturate(.95) brightness(.94)}.t span{font-size:15px;padding:36px 12px 10px}footer{justify-content:flex-start;padding:44px 20px}}
 @media(prefers-reduced-motion:reduce){.t img{transition:none}html{scroll-behavior:auto}}
 </style><noscript><style>.hero video{opacity:1}</style></noscript></head><body>
@@ -43,15 +44,20 @@ footer{display:flex;justify-content:flex-end;gap:30px;padding:56px 40px}
 </main>
 <footer id="contact"><a href="mailto:mjbaroudi06@gmail.com">Email</a><a href="https://www.linkedin.com/in/marie-jeanneb">LinkedIn</a></footer>
 <script>
-const v=document.querySelector('video'),b=document.querySelector('button'),hero=document.querySelector('.hero'),
- on=()=>hero.classList.add('on'),
- s=()=>{b.classList.toggle('paused',v.paused);b.setAttribute('aria-label',v.paused?'Play video':'Pause video')},
- still=()=>{if(v.paused){v.poster='img/poster.jpg';s();on()}};
-b.onclick=()=>v.paused?v.play():v.pause();
-v.addEventListener('play',s);v.addEventListener('pause',s);
-v.addEventListener('playing',()=>{s();on()});v.addEventListener('error',still,true);
-// Only if the visitor's device blocks autoplay or asks for less motion: show a still with a play button
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pause();still()}
+const v=document.querySelector('video'),b=document.querySelector('button'),hero=document.querySelector('.hero');
+let anim=null,t0=0;
+const on=()=>hero.classList.add('on'),
+ s=()=>{const p=!anim&&v.paused;b.classList.toggle('paused',p);b.setAttribute('aria-label',p?'Play video':'Pause video')},
+ // Phones in low power mode refuse to start videos, so play an animated image there instead
+ fallback=()=>{if(anim||!v.paused)return;anim=new Image();anim.className='anim';anim.alt='Marie-Jeanne skydiving';
+  anim.onload=()=>{if(!anim)return;v.before(anim);t0=performance.now();requestAnimationFrame(()=>requestAnimationFrame(()=>{hero.classList.add('moving');on()}))};
+  anim.src=matchMedia('(max-width:760px)').matches?'img/hero-phone.webp':'img/hero-wide.webp';s()},
+ drop=()=>{if(!anim)return;hero.classList.remove('moving');anim.remove();anim=null};
+b.onclick=()=>{
+ if(anim){const at=((performance.now()-t0)/1000)%(v.duration||13.45);v.play().then(()=>{v.currentTime=at;v.pause();drop();on();s()}).catch(()=>{});return}
+ v.paused?v.play():v.pause()};
+v.addEventListener('play',s);v.addEventListener('pause',s);v.addEventListener('playing',()=>{if(!anim){s();on()}});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pause();v.poster='img/poster.jpg';s();on()}
 else if(!v.paused&&v.readyState>2)on();
-else{const p=v.play();if(p)p.catch(e=>{if(e.name==='NotAllowedError')still()})}
+else{const p=v.play();if(p)p.catch(e=>{if(e.name==='NotAllowedError')fallback()});setTimeout(()=>{if(v.paused&&!hero.classList.contains('on'))fallback()},2500)}
 </script></body></html>
