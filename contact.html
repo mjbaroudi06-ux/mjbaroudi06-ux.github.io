@@ -13,7 +13,7 @@ header a:hover,footer a:hover,nav [aria-current]{text-decoration:underline;text-
 body{min-height:100vh;min-height:100svh;overflow:hidden;overflow:clip;position:relative}
 html{overflow-x:hidden;overflow-x:clip}
 header{position:relative;z-index:2}
-#globe{position:absolute;z-index:0;top:50%;right:-9vw;width:min(74vw,118vh);aspect-ratio:1;transform:translateY(-50%);cursor:grab;touch-action:pan-y}
+#globe{position:absolute;z-index:0;top:50%;right:-3vw;width:min(60vw,98vh);aspect-ratio:1;transform:translateY(-50%);cursor:grab;touch-action:pan-y}
 #globe:active{cursor:grabbing}
 main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:56px;padding:90px 40px 48px;pointer-events:none}
 main a{pointer-events:auto}
@@ -28,7 +28,7 @@ h1{font-size:clamp(60px,9vw,180px);line-height:.94;font-weight:500;font-stretch:
 @media(max-width:760px){
  header{flex-direction:column;gap:10px;padding:18px 20px}header nav{flex-wrap:wrap;gap:4px 18px}
  main{padding:48px 20px 32px;gap:0}h1{font-size:15vw}
- #globe{position:relative;top:auto;right:auto;transform:none;width:118vw;margin:-6vw 0 -10vw -2vw;order:0}
+ #globe{position:relative;top:auto;right:auto;transform:none;width:98vw;margin:-2vw 0 -4vw 2vw;order:0}
  .links{width:100%}.links small{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.links a{transition:none}}
@@ -50,15 +50,15 @@ function draw(t){
  const e=still?1:1-Math.pow(1-Math.min(t/3800,1),3),lon=112*D-(1-e)*210*D+(still?0:Math.sin(t/6000)*7*D*e)-drag,lat=10*D,R=S*.43,o=S/2;
  const cl=Math.cos(lon),sl=Math.sin(lon),ct=Math.cos(lat),st=Math.sin(lat);
  g.clearRect(0,0,S,S);
- let q=g.createRadialGradient(o,o,R*.9,o,o,R*1.1);q.addColorStop(0,'rgba(120,165,255,0)');q.addColorStop(.42,'rgba(190,205,235,.13)');q.addColorStop(1,'rgba(120,165,255,0)');g.fillStyle=q;g.fillRect(0,0,S,S);
- q=g.createRadialGradient(o-R*.35,o-R*.4,R*.1,o,o,R);q.addColorStop(0,'#141a26');q.addColorStop(1,'#040507');g.fillStyle=q;g.beginPath();g.arc(o,o,R,0,7);g.fill();
+ let q=g.createRadialGradient(o,o,R*.9,o,o,R*1.1);q.addColorStop(0,'rgba(120,165,255,0)');q.addColorStop(.42,'rgba(190,205,235,.08)');q.addColorStop(1,'rgba(120,165,255,0)');g.fillStyle=q;g.fillRect(0,0,S,S);
+ q=g.createRadialGradient(o-R*.35,o-R*.4,R*.1,o,o,R);q.addColorStop(0,'#0e121a');q.addColorStop(1,'#040507');g.fillStyle=q;g.beginPath();g.arc(o,o,R,0,7);g.fill();
  g.fillStyle='#fff';const d=Math.max(1.35,S/400);
- for(let i=0;i<n;i++){const x=X[i]*cl-Z[i]*sl,z1=X[i]*sl+Z[i]*cl,z=z1*ct+Y[i]*st;if(z<.02)continue;const y=Y[i]*ct-z1*st;g.globalAlpha=.28+.72*z;const k=d*(.6+.4*z);g.fillRect(o+x*R-k/2,o-y*R-k/2,k,k)}
+ for(let i=0;i<n;i++){const x=X[i]*cl-Z[i]*sl,z1=X[i]*sl+Z[i]*cl,z=z1*ct+Y[i]*st;if(z<.02)continue;const y=Y[i]*ct-z1*st;g.globalAlpha=.16+.5*z;const k=d*(.6+.4*z);g.fillRect(o+x*R-k/2,o-y*R-k/2,k,k)}
  g.globalAlpha=1;
  const a=SG[0]-lon,z1=Math.cos(SG[1])*Math.cos(a),z=z1*ct+Math.sin(SG[1])*st;
  if(z>.05){const px=o+Math.cos(SG[1])*Math.sin(a)*R,py=o-(Math.sin(SG[1])*ct-z1*st)*R,p=still?.45:(t%2400)/2400;
-  g.strokeStyle='rgba(255,92,64,'+(1-p)*.9+')';g.lineWidth=2;g.beginPath();g.arc(px,py,6+p*S*.045,0,7);g.stroke();
-  g.fillStyle='#ff5c40';g.beginPath();g.arc(px,py,Math.max(5,S/130),0,7);g.fill()}
+  g.strokeStyle='rgba(232,96,72,'+(1-p)*.7+')';g.lineWidth=2;g.beginPath();g.arc(px,py,6+p*S*.045,0,7);g.stroke();
+  g.fillStyle='#e86048';g.beginPath();g.arc(px,py,Math.max(5,S/130),0,7);g.fill()}
 }
 c.onpointerdown=e=>{down=e.clientX;c.setPointerCapture(e.pointerId)};
 c.onpointermove=e=>{if(down===null)return;drag+=(e.clientX-down)/(S*.43);down=e.clientX;if(still)draw(0)};
