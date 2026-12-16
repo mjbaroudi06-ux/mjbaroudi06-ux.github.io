@@ -9,6 +9,7 @@ body{font:400 16px/1.5 Archivo,system-ui,sans-serif;color:#fff;background:#000}
 a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .hero{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 50%;filter:saturate(.95) contrast(1.03) brightness(.96)}
+.hero video,.hero button{opacity:0;transition:opacity .7s ease}.hero.on video,.hero.on button{opacity:1}
 .hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.42),transparent 24%,transparent 52%,rgba(0,0,0,.6) 82%,#000)}
 nav{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:flex-end;gap:30px;padding:30px 40px}
 nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:6px}
@@ -28,8 +29,8 @@ footer{display:flex;justify-content:flex-end;gap:30px;padding:56px 40px}
  h1{left:20px;bottom:44px;font-size:12vw}.hero video{object-position:64% 50%}button{right:20px;bottom:auto;top:calc(100% - 180px - 12vw)}
  .wall{grid-template-columns:1fr 1fr;grid-auto-rows:50vw}.t img{filter:saturate(.95) brightness(.94)}.t span{font-size:15px;padding:36px 12px 10px}footer{justify-content:flex-start;padding:44px 20px}}
 @media(prefers-reduced-motion:reduce){.t img{transition:none}html{scroll-behavior:auto}}
-</style></head><body>
-<section class="hero"><video autoplay muted loop playsinline poster="img/poster.jpg" aria-label="Marie-Jeanne skydiving"><source src="img/hero.mp4" type="video/mp4"></video>
+</style><noscript><style>.hero video{opacity:1}</style></noscript></head><body>
+<section class="hero"><video autoplay muted loop playsinline preload="auto" aria-label="Marie-Jeanne skydiving"><source src="img/hero.mp4" type="video/mp4"></video>
 <nav><a href="experience-clinical.html">Clinical</a><a href="experience-biotech.html">Biotech</a><a href="experience-research.html">Research</a><a href="interests-art.html">Art</a><a href="interests-athletics.html">Athletics</a><a href="contact.html">Contact</a></nav>
 <h1>Marie-Jeanne<br>Baroudi</h1>
 <button aria-label="Pause video"><svg class="pa" viewBox="0 0 14 14"><path d="M2 1h3v12H2zM9 1h3v12H9z"/></svg><svg class="pl" viewBox="0 0 14 14"><path d="M3 1l10 6-10 6z"/></svg></button></section>
@@ -42,6 +43,15 @@ footer{display:flex;justify-content:flex-end;gap:30px;padding:56px 40px}
 </main>
 <footer id="contact"><a href="mailto:mjbaroudi06@gmail.com">Email</a><a href="https://www.linkedin.com/in/marie-jeanneb">LinkedIn</a></footer>
 <script>
-const v=document.querySelector('video'),b=document.querySelector('button'),s=()=>{b.classList.toggle('paused',v.paused);b.ariaLabel=v.paused?'Play video':'Pause video'};
-b.onclick=()=>v.paused?v.play():v.pause();v.onplay=v.onpause=s;if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pause()}s();
+const v=document.querySelector('video'),b=document.querySelector('button'),hero=document.querySelector('.hero'),
+ on=()=>hero.classList.add('on'),
+ s=()=>{b.classList.toggle('paused',v.paused);b.setAttribute('aria-label',v.paused?'Play video':'Pause video')},
+ still=()=>{if(v.paused){v.poster='img/poster.jpg';s();on()}};
+b.onclick=()=>v.paused?v.play():v.pause();
+v.addEventListener('play',s);v.addEventListener('pause',s);
+v.addEventListener('playing',()=>{s();on()});v.addEventListener('error',still,true);
+// Only if the visitor's device blocks autoplay or asks for less motion: show a still with a play button
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pause();still()}
+else if(!v.paused&&v.readyState>2)on();
+else{const p=v.play();if(p)p.catch(e=>{if(e.name==='NotAllowedError')still()})}
 </script></body></html>
