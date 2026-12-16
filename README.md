@@ -1,28 +1,28 @@
-# mjbaroudi06-ux.github.io
+# mjbaroudi.com
 
-Personal portfolio site for Marie-Jeanne Baroudi, bridging clinical, biotech, and research experience with art and athletics. Live at [mjbaroudi.com](https://mjbaroudi.com).
+Personal website of Marie-Jeanne Baroudi. Live at [mjbaroudi.com](https://mjbaroudi.com).
 
 ## Pages
 
-- `index.html`: home (about, experience, interests, contact)
-- `experience-research.html`, `experience-biotech.html`, `experience-clinical.html`: experience detail pages
-- `interests-art.html`, `interests-athletics.html`: interests detail pages
-- `contact.html`: contact
+| Page | File |
+| --- | --- |
+| Home | `index.html` |
+| Clinical | `experience-clinical.html` |
+| Biotech | `experience-biotech.html` |
+| Research | `experience-research.html` |
+| Art | `interests-art.html` |
+| Athletics | `interests-athletics.html` |
+| Contact | `contact.html` |
 
-## Development
+Photos and video are in `img/`, and the font is in `fonts/`.
 
-Static HTML/CSS/JS site, no build step required to view it. Open `index.html` directly or serve the folder with any static file server.
+## How it works
 
-Styles are authored in Sass under `assets/sass/` and compiled to `assets/css/main.css`. After editing the Sass source, recompile with the [Dart Sass](https://sass-lang.com/dart-sass/) or [libsass](https://pypi.org/project/libsass/) compiler of your choice, e.g.:
-
-```bash
-python3 -m pip install libsass
-python3 -c "import sass; open('assets/css/main.css','w').write(sass.compile(filename='assets/sass/main.scss'))"
-```
+Plain HTML, CSS and JavaScript, with nothing to build or install. GitHub Pages publishes the `main` branch, and `CNAME` connects the domain.
 
 ## Credits
 
-Built on the [Spectral](https://html5up.net/spectral) template by [HTML5 UP](https://html5up.net) (AJ / [@ajlkn](https://twitter.com/ajlkn)), used under the [CC BY 3.0 license](https://html5up.net/license).
+- Font: [Archivo](https://github.com/Omnibus-Type/Archivo), under the SIL Open Font License (`fonts/OFL.txt`)
+- Globe map data: [Natural Earth](https://www.naturalearthdata.com), public domain
 
-- Icons: [Font Awesome](https://fontawesome.com)
-- Scripts: [jQuery](https://jquery.com), [Scrollex](https://github.com/ajlkn/jquery.scrollex)
+Photos, video and text © Marie-Jeanne Baroudi.
