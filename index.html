@@ -18,6 +18,7 @@ button svg{width:14px;height:14px;fill:#fff}.paused .pa,button:not(.paused) .pl{
 .wall{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:25vw;gap:3px;padding-top:3px}
 .t{position:relative;overflow:hidden}.w2{grid-column:span 2}
 .t img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.6) contrast(1.06) brightness(.72);transition:filter .5s ease}
+.duo{display:grid;grid-template:100%/1fr 1fr}.duo img{min-width:0}
 .t:hover img,.t:focus-visible img{filter:none}
 .t span{position:absolute;left:0;right:0;bottom:0;padding:48px 18px 14px;font-weight:500;background:linear-gradient(transparent,rgba(0,0,0,.75))}
 footer{display:flex;justify-content:flex-end;gap:30px;padding:56px 40px}
@@ -35,8 +36,7 @@ footer{display:flex;justify-content:flex-end;gap:30px;padding:56px 40px}
  <a class="t w2" href="experience-biotech.html"><img src="img/pic03.jpg" alt="Presenting the Her2Her biosensor on stage" style="object-position:50% 8%"><span>Her2Her</span></a>
  <a class="t" href="experience-clinical.html"><img src="img/pic01.jpg" alt="Two surgeons operating under theatre lights" style="object-position:50% 18%"><span>Surgery</span></a>
  <a class="t" href="experience-biotech.html"><img src="img/pic02.jpg" alt="Marie-Jeanne and a colleague speaking at a podium" style="object-position:60% 32%"><span>Biotech club</span></a>
- <a class="t" href="interests-art.html"><img src="img/paint.jpg" alt="Close-up of thick oil paint"><span>Painting</span></a>
- <a class="t" href="interests-art.html"><img src="img/art.jpg" alt="Marie-Jeanne beside one of her paintings" style="object-position:0% 55%"><span>Exhibition</span></a>
+ <a class="t w2 duo" href="interests-art.html"><img src="img/paint.jpg" alt="Close-up of thick oil paint"><img src="img/art.jpg" alt="Marie-Jeanne beside one of her paintings" style="object-position:0% 55%"><span>Art</span></a>
  <a class="t w2" href="interests-athletics.html"><img src="img/athletics.jpg" alt="Runners racing uphill" style="object-position:50% 12%"><span>Racing</span></a>
 </main>
 <footer id="contact"><a href="mailto:mjbaroudi06@gmail.com">Email</a><a href="https://www.linkedin.com/in/marie-jeanneb">LinkedIn</a></footer>
