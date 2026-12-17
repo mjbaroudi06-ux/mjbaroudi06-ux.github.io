@@ -14,7 +14,9 @@ a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid #fff;outl
 .hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.42),transparent 24%,transparent 52%,rgba(0,0,0,.6) 82%,#000)}
 nav{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:flex-end;gap:30px;padding:30px 40px}
 nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:6px}
-h1{position:absolute;z-index:2;left:40px;bottom:64px;font-size:clamp(40px,7.2vw,124px);line-height:.98;font-weight:500;font-stretch:118%;letter-spacing:-.025em}
+h1{position:absolute;z-index:2;left:40px;bottom:64px;width:min(84vw,1240px);font-size:inherit;font-weight:400}
+h1 canvas{display:block;width:100%;aspect-ratio:4290/740}
+h1 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wall{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:25vw;gap:3px;padding-top:3px}
 .t{position:relative;overflow:hidden}.w2{grid-column:span 2}
 .t img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) contrast(1.02) brightness(.9);transition:filter .5s ease}
@@ -25,13 +27,13 @@ footer{display:flex;justify-content:flex-end;gap:30px;padding:56px 40px}
 @media(min-width:1200px){.wall{grid-auto-rows:20vw}}
 @media(max-width:760px){
  nav{justify-content:flex-start;flex-wrap:wrap;gap:4px 18px;padding:18px 20px}nav a{padding:6px 0}
- h1{left:20px;bottom:44px;font-size:12vw}.hero video,.hero .anim{object-position:50% 50%}
+ h1{left:14px;bottom:40px;width:min(92vw,520px)}h1 canvas{aspect-ratio:2900/1230}.hero video,.hero .anim{object-position:50% 50%}
  .wall{grid-template-columns:1fr 1fr;grid-auto-rows:50vw}.t img{filter:saturate(.95) brightness(.94)}.t span{font-size:15px;padding:36px 12px 10px}footer{justify-content:flex-start;padding:44px 20px}}
 @media(prefers-reduced-motion:reduce){.t img{transition:none}html{scroll-behavior:auto}}
-</style><noscript><style>.hero video{opacity:1}</style></noscript></head><body>
-<section class="hero"><video autoplay muted loop playsinline preload="auto" aria-label="Marie-Jeanne skydiving"><source src="img/hero-phone.mp4" type="video/mp4" media="(max-width:760px)"><source src="img/hero.mp4" type="video/mp4"></video>
+</style><noscript><style>.hero video{opacity:1}h1 canvas{display:none}h1 span{position:static;width:auto;height:auto;clip-path:none;font-size:48px}</style></noscript></head><body>
+<section class="hero"><video autoplay muted loop playsinline preload="auto" aria-label="Marie-Jeanne skydiving"><source src="img/hero-phone.mp4?v=2" type="video/mp4" media="(max-width:760px)"><source src="img/hero.mp4?v=2" type="video/mp4"></video>
 <nav><a href="experience-clinical.html">Clinical</a><a href="experience-biotech.html">Biotech</a><a href="experience-research.html">Research</a><a href="interests-art.html">Art</a><a href="interests-athletics.html">Athletics</a><a href="contact.html">Contact</a></nav>
-<h1>Marie-Jeanne<br>Baroudi</h1>
+<h1><span>Marie-Jeanne Baroudi</span><canvas aria-hidden="true"></canvas></h1>
 </section>
 <main class="wall">
  <a class="t w2" href="experience-biotech.html"><img src="img/pic03.jpg" alt="Presenting the Her2Her biosensor on stage" style="object-position:50% 28%"><span>Her2Her</span></a>
@@ -48,9 +50,9 @@ const on=()=>hero.classList.add('on'),
  // Phones in low power mode refuse to start videos, so play an animated image there instead
  fallback=()=>{if(anim||!v.paused)return;anim=new Image();anim.className='anim';anim.alt='Marie-Jeanne skydiving';
   anim.onload=()=>{v.before(anim);requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add('moving')))};
-  anim.src=matchMedia('(max-width:760px)').matches?'img/hero-phone.webp?v=2':'img/hero-wide.webp'};
+  anim.src=matchMedia('(max-width:760px)').matches?'img/hero-phone.webp?v=3':'img/hero-wide.webp?v=2'};
 v.addEventListener('playing',()=>{if(!anim)on()});
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pause();v.poster='img/poster.jpg';on()}
 else if(!v.paused&&v.readyState>2)on();
 else{const p=v.play();if(p)p.catch(e=>{if(e.name==='NotAllowedError')fallback()});setTimeout(()=>{if(v.paused&&!hero.classList.contains('on'))fallback()},2500)}
-</script></body></html>
+</script><script src="name.js"></script></body></html>
